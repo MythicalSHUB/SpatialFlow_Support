@@ -6,53 +6,42 @@ export function Footer() {
   const release = useGitHubRelease();
 
   return (
-    <footer className="w-full border-t border-[#DCD9D0] bg-[#F4F2ED] py-8 text-[#5A5852]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <span className="w-7 h-7 bg-[#121212] text-[#D4FF00] font-display text-sm font-black flex items-center justify-center">
-            SK
+    <footer className="w-full border-t border-[#DCD9D0] bg-[#F4F2ED] py-6 text-[#52504A]">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-medium">
+        <div className="flex items-center gap-2.5 text-[#121212] font-semibold">
+          <span className="w-6 h-6 bg-[#121212] text-[#D4FF00] font-bold text-xs flex items-center justify-center">
+            SF
           </span>
-          <div className="font-mono text-[11px] uppercase tracking-wider text-[#121212]">
-            SPATIALFLOW · {release.version} · APACHE-2.0 OPEN SOURCE
-          </div>
+          <span>SpatialFlow {release.version} · Open-Source Android Audio</span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-5 font-mono text-[11px] uppercase tracking-wider">
+        <div className="flex flex-wrap items-center gap-5 font-semibold text-[#121212]">
           <a
             data-no-ad="true"
-            href={links.paypal}
+            href="https://spatialflow.vercel.app/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#121212] hover:underline"
+            className="hover:underline"
           >
-            PayPal Direct ↗
-          </a>
-          <a
-            data-no-ad="true"
-            href={links.kofi}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[#121212] hover:underline"
-          >
-            Ko-fi ↗
+            Official Site
           </a>
           <a
             data-no-ad="true"
             href={links.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#121212] hover:underline"
+            className="hover:underline"
           >
-            GitHub ↗
+            GitHub
           </a>
           <a
             data-no-ad="true"
             href={links.telegram}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#121212] hover:underline"
+            className="hover:underline"
           >
-            Telegram ↗
+            Telegram
           </a>
         </div>
       </div>

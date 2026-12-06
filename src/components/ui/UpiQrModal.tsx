@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
-import { Copy, Check, X, Smartphone, QrCode, ArrowUpRight } from 'lucide-react';
+import { Copy, Check, X, Smartphone, ArrowUpRight } from 'lucide-react';
 import { SPATIALFLOW_CONFIG } from '../../data/projectDetails';
+import { UpiLogo } from './PaymentBrandIcons';
 import { trackEvent } from '../../lib/analytics';
 
 interface UpiQrModalProps {
@@ -53,7 +54,7 @@ export function UpiQrModal({ isOpen, onClose }: UpiQrModalProps) {
     >
       <div 
         data-no-ad="true"
-        className="relative w-full max-w-md bg-[#F4F2ED] border-2 border-[#121212] p-6 sm:p-8 brutal-shadow text-left"
+        className="relative w-full max-w-md bg-[#F4F2ED] border-2 border-[#121212] p-6 sm:p-7 brutal-shadow text-left"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -65,22 +66,22 @@ export function UpiQrModal({ isOpen, onClose }: UpiQrModalProps) {
         </button>
 
         {/* Modal Header */}
-        <div className="flex items-center gap-3.5 mb-6">
-          <div className="w-11 h-11 bg-[#121212] text-[#D4FF00] flex items-center justify-center shrink-0">
-            <QrCode size={20} />
+        <div className="flex items-center gap-3.5 mb-5">
+          <div className="w-14 h-11 bg-white border-2 border-[#121212] flex items-center justify-center shrink-0 px-1.5">
+            <UpiLogo className="w-11 h-6 text-[#121212]" />
           </div>
           <div>
-            <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#C65D63] font-bold">
-              02 · INSTANT ZERO-FEE TRANSFER
-            </div>
-            <h3 id="upi-modal-title" className="font-display text-3xl text-[#121212] leading-none">
-              SCAN UPI QR CODE
+            <span className="text-xs font-bold text-[#00A859] uppercase tracking-wider">
+              Instant UPI Transfer
+            </span>
+            <h3 id="upi-modal-title" className="font-display text-2xl font-extrabold text-[#121212] leading-tight">
+              Scan QR Code
             </h3>
           </div>
         </div>
 
         {/* QR Code Container */}
-        <div className="flex flex-col items-center justify-center bg-white border border-[#121212] p-5 mb-6 mx-auto max-w-[260px] brutal-shadow-sm">
+        <div className="flex flex-col items-center justify-center bg-white border-2 border-[#121212] p-5 mb-5 mx-auto max-w-[260px] brutal-shadow-sm">
           <img
             src={qrSvgUrl}
             alt="SpatialFlow UPI QR Code"
@@ -88,7 +89,7 @@ export function UpiQrModal({ isOpen, onClose }: UpiQrModalProps) {
             loading="eager"
           />
           <div className="mt-2 text-center">
-            <span className="text-[11px] font-mono font-bold text-[#121212] tracking-wider uppercase">
+            <span className="text-xs font-bold text-[#121212]">
               GPay · PhonePe · Paytm · BHIM
             </span>
           </div>
@@ -96,19 +97,16 @@ export function UpiQrModal({ isOpen, onClose }: UpiQrModalProps) {
 
         {/* UPI ID Copy Field */}
         <div className="mb-5">
-          <label className="block text-[10px] font-mono text-[#5A5852] uppercase tracking-widest mb-1.5">
-            UPI ID (BENEFICIARY: {upi.name.toUpperCase()})
-          </label>
-          <div className="flex items-center gap-2 bg-[#EAE7DF] border border-[#121212] p-2">
+          <div className="flex items-center gap-2 bg-[#EAE7DF] border-2 border-[#121212] p-2">
             <code className="text-xs font-mono font-bold text-[#121212] flex-1 truncate px-1">
               {upi.id}
             </code>
             <button
               onClick={handleCopy}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-[#D4FF00] border border-[#121212] text-[#121212] text-[10px] font-mono font-bold uppercase tracking-wider hover:bg-[#c5ed00] transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-[#D4FF00] border border-[#121212] text-[#121212] text-xs font-bold hover:bg-[#c5ed00] transition-colors cursor-pointer"
             >
-              {copied ? <Check size={12} /> : <Copy size={12} />}
-              <span>{copied ? 'COPIED' : 'COPY ID'}</span>
+              {copied ? <Check size={14} /> : <Copy size={14} />}
+              <span>{copied ? 'Copied' : 'Copy'}</span>
             </button>
           </div>
         </div>
@@ -116,11 +114,11 @@ export function UpiQrModal({ isOpen, onClose }: UpiQrModalProps) {
         <a
           href={upi.uri}
           onClick={handleDeepLink}
-          className="flex items-center justify-center gap-2 w-full py-3.5 px-5 bg-[#121212] text-[#D4FF00] hover:bg-[#252525] text-xs font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer"
+          className="flex items-center justify-center gap-2 w-full py-3.5 px-5 bg-[#00A859] hover:bg-[#008f4c] text-white border-2 border-[#121212] text-sm font-bold brutal-shadow-sm transition-colors cursor-pointer"
         >
-          <Smartphone size={15} />
-          <span>OPEN IN UPI APP</span>
-          <ArrowUpRight size={14} />
+          <Smartphone size={16} />
+          <span>Open in UPI App</span>
+          <ArrowUpRight size={16} />
         </a>
       </div>
     </div>
