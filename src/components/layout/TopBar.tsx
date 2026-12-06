@@ -1,85 +1,80 @@
 import { Link } from 'react-router-dom';
+import { Headphones, Play, ArrowUpRight } from 'lucide-react';
 import { trackEvent } from '../../lib/analytics';
+import { useGitHubRelease } from '../../lib/useGitHubRelease';
 
-interface TopBarProps {
-  onOpenGuides?: () => void;
-}
-
-export function TopBar({ onOpenGuides }: TopBarProps) {
-  const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+export function TopBar() {
+  const release = useGitHubRelease();
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-black/50 backdrop-blur-md border-b border-white/10">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+    <header className="sticky top-0 z-40 w-full bg-[#F4F2ED]/95 backdrop-blur-sm border-b border-[#DCD9D0]">
+      <div className="max-w-6xl mx-auto flex items-stretch justify-between min-h-[60px]">
         
-        {/* Zone 1: Nothing OS Dot-Matrix Brand Wordmark */}
-        <Link 
-          to="/" 
-          data-no-ad="true"
-          className="flex items-center group cursor-pointer"
-        >
-          <span className="font-ndot text-lg sm:text-xl text-white tracking-widest group-hover:text-neutral-300 transition-colors uppercase">
-            SPATIALFLOW
-          </span>
-        </Link>
+        {/* Zone 1: Volt-Lime Monogram + Author/Project Header with Volt Bottom Bar */}
+        <div className="flex items-stretch">
+          <Link
+            to="/"
+            data-no-ad="true"
+            className="w-14 sm:w-16 bg-[#D4FF00] border-r border-[#121212] flex items-center justify-center shrink-0 hover:bg-[#c5ed00] transition-colors"
+            title="SpatialFlow Support Portal"
+          >
+            <span className="font-display text-2xl sm:text-3xl font-black text-[#121212] tracking-tighter italic">
+              SK
+            </span>
+          </Link>
 
-        {/* Zone 2: Monospaced Navigation Links */}
-        <nav className="hidden md:flex items-center gap-7 text-[11px] font-mono uppercase tracking-[0.15em] text-zinc-400">
-          <button 
+          <Link
+            to="/"
             data-no-ad="true"
-            onClick={() => scrollToSection('support-options')}
-            className="hover:text-white transition-colors cursor-pointer"
+            className="flex flex-col justify-center px-4 sm:px-6 py-2 border-b-[3px] border-[#D4FF00]"
           >
-            Donate Options
-          </button>
-          <button 
-            data-no-ad="true"
-            onClick={() => scrollToSection('transparency')}
-            className="hover:text-white transition-colors cursor-pointer"
-          >
-            Trust & Impact
-          </button>
-          <a
-            data-no-ad="true"
-            href="https://spatialflow.vercel.app/"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => trackEvent('download_app_click', { source: 'topbar_nav' })}
-            className="hover:text-white transition-colors cursor-pointer"
-          >
-            Get App ↗
-          </a>
-          {onOpenGuides && (
-            <button 
+            <span className="font-display text-xl sm:text-2xl font-extrabold text-[#121212] leading-none tracking-tight">
+              SHUBHAM KARANDE
+            </span>
+            <span className="font-mono text-[10px] text-[#5A5852] uppercase tracking-[0.14em] mt-0.5">
+              SPATIALFLOW · ANDROID AUDIO ENGINEER
+            </span>
+          </Link>
+        </div>
+
+        {/* Zone 2 & 3: Right Neo-Brutalist App Box (Matches Screenshot Top-Right Widget) */}
+        <div className="flex items-center pr-3 sm:pr-6">
+          <div className="flex items-stretch border border-[#121212] bg-[#F4F2ED] brutal-shadow-sm">
+            <a
               data-no-ad="true"
-              onClick={() => {
-                trackEvent('audio_guide_drawer_toggle');
-                onOpenGuides();
-              }}
-              className="text-white hover:text-neutral-300 transition-colors cursor-pointer border border-white/20 px-3 py-1 rounded-full"
+              href="https://spatialflow.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackEvent('download_app_click', { source: 'topbar_play' })}
+              className="w-9 sm:w-10 bg-[#D4FF00] border-r border-[#121212] flex items-center justify-center text-[#121212] hover:bg-[#c5ed00] transition-colors"
+              title="Download SpatialFlow Android App"
             >
-              Audio Guides
-            </button>
-          )}
-        </nav>
+              <Play size={14} className="fill-[#121212]" />
+            </a>
 
-        {/* Zone 3: Nothing OS Pill Action Button */}
-        <div className="flex items-center gap-3">
-          <button
-            data-no-ad="true"
-            onClick={() => {
-              trackEvent('hero_support_click', { source: 'topbar' });
-              scrollToSection('support-options');
-            }}
-            className="px-5 py-2 rounded-full bg-white hover:bg-neutral-200 text-black text-[11px] font-mono font-bold uppercase tracking-wider transition-all shadow-[0_0_20px_rgba(255,255,255,0.15)] cursor-pointer whitespace-nowrap active:scale-95"
-          >
-            Support
-          </button>
+            <a
+              data-no-ad="true"
+              href="https://spatialflow.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackEvent('download_app_click', { source: 'topbar_badge' })}
+              className="flex items-center gap-2.5 px-3 py-1.5 hover:bg-[#EAE7DF] transition-colors"
+            >
+              <span className="w-6 h-6 bg-[#121212] text-[#F4F2ED] flex items-center justify-center shrink-0">
+                <Headphones size={13} />
+              </span>
+              <div className="hidden sm:flex flex-col text-left leading-tight">
+                <span className="font-mono text-[11px] font-bold text-[#121212] tracking-wider uppercase flex items-center gap-1">
+                  <span>SPATIALFLOW</span>
+                  <span className="text-[10px] text-[#C65D63]">{release.version}</span>
+                </span>
+                <span className="font-mono text-[9px] text-[#C65D63] uppercase tracking-widest">
+                  FLAGSHIP AUDIO APP
+                </span>
+              </div>
+              <ArrowUpRight size={13} className="text-[#121212] sm:ml-1" />
+            </a>
+          </div>
         </div>
 
       </div>

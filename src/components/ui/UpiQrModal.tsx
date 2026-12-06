@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Copy, Check, X, Smartphone, QrCode, ExternalLink } from 'lucide-react';
+import { Copy, Check, X, Smartphone, QrCode, ArrowUpRight } from 'lucide-react';
 import { SPATIALFLOW_CONFIG } from '../../data/projectDetails';
 import { trackEvent } from '../../lib/analytics';
 
@@ -40,13 +40,12 @@ export function UpiQrModal({ isOpen, onClose }: UpiQrModalProps) {
     trackEvent('upi_deep_link_clicked', { uri: upi.uri });
   };
 
-  // Standard encoded QR URI for UPI
   const encodedUpiUrl = encodeURIComponent(upi.uri);
   const qrSvgUrl = `https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=12&format=svg&data=${encodedUpiUrl}`;
 
   return (
     <div 
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#121212]/60 backdrop-blur-xs"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -54,99 +53,75 @@ export function UpiQrModal({ isOpen, onClose }: UpiQrModalProps) {
     >
       <div 
         data-no-ad="true"
-        className="relative w-full max-w-md bg-black/75 backdrop-blur-xl border border-white/20 rounded-3xl p-6 sm:p-8 shadow-2xl text-left"
+        className="relative w-full max-w-md bg-[#F4F2ED] border-2 border-[#121212] p-6 sm:p-8 brutal-shadow text-left"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Close Button */}
         <button
           onClick={onClose}
           aria-label="Close UPI Modal"
-          className="absolute top-5 right-5 p-2 text-zinc-400 hover:text-white rounded-full hover:bg-white/10 transition-colors cursor-pointer"
+          className="absolute top-5 right-5 w-8 h-8 bg-[#121212] text-[#D4FF00] flex items-center justify-center hover:bg-[#292929] transition-colors cursor-pointer"
         >
-          <X size={20} />
+          <X size={18} />
         </button>
 
         {/* Modal Header */}
         <div className="flex items-center gap-3.5 mb-6">
-          <div className="w-12 h-12 m3-squircle bg-white/5 border border-white/20 flex items-center justify-center text-white shrink-0">
-            <QrCode size={22} className="stroke-[1.75]" />
+          <div className="w-11 h-11 bg-[#121212] text-[#D4FF00] flex items-center justify-center shrink-0">
+            <QrCode size={20} />
           </div>
           <div>
-            <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-400 mb-0.5">
-              <span>DIRECT TRANSFER</span>
+            <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#C65D63] font-bold">
+              02 · INSTANT ZERO-FEE TRANSFER
             </div>
-            <h3 id="upi-modal-title" className="font-ndot text-xl text-white tracking-widest uppercase">
-              SCAN TO SUPPORT
+            <h3 id="upi-modal-title" className="font-display text-3xl text-[#121212] leading-none">
+              SCAN UPI QR CODE
             </h3>
           </div>
         </div>
 
         {/* QR Code Container */}
-        <div className="flex flex-col items-center justify-center bg-white p-5 rounded-2xl mb-6 shadow-inner mx-auto max-w-[280px]">
+        <div className="flex flex-col items-center justify-center bg-white border border-[#121212] p-5 mb-6 mx-auto max-w-[260px] brutal-shadow-sm">
           <img
             src={qrSvgUrl}
             alt="SpatialFlow UPI QR Code"
-            className="w-56 h-56 object-contain"
+            className="w-52 h-52 object-contain"
             loading="eager"
           />
           <div className="mt-2 text-center">
-            <span className="text-[11px] font-mono font-bold text-black tracking-wider uppercase">
-              Scan with Any UPI App
+            <span className="text-[11px] font-mono font-bold text-[#121212] tracking-wider uppercase">
+              GPay · PhonePe · Paytm · BHIM
             </span>
-            <p className="text-[10px] text-zinc-600 font-sans">
-              Google Pay · PhonePe · Paytm · BHIM · CRED
-            </p>
           </div>
         </div>
 
         {/* UPI ID Copy Field */}
         <div className="mb-5">
-          <label className="block text-[10px] font-mono text-zinc-400 uppercase tracking-widest mb-1.5">
-            UPI Virtual Payment Address
+          <label className="block text-[10px] font-mono text-[#5A5852] uppercase tracking-widest mb-1.5">
+            UPI ID (BENEFICIARY: {upi.name.toUpperCase()})
           </label>
-          <div className="flex items-center gap-2 bg-black/60 backdrop-blur-sm border border-white/15 rounded-xl p-2.5">
-            <code className="text-xs font-mono text-white flex-1 truncate px-1">
+          <div className="flex items-center gap-2 bg-[#EAE7DF] border border-[#121212] p-2">
+            <code className="text-xs font-mono font-bold text-[#121212] flex-1 truncate px-1">
               {upi.id}
             </code>
             <button
               onClick={handleCopy}
-              className={`flex items-center gap-1.5 px-3 py-1.5 text-[10px] font-mono font-bold uppercase tracking-wider rounded-full transition-all cursor-pointer ${
-                copied
-                  ? 'bg-white text-black'
-                  : 'bg-white/10 text-white hover:bg-white/20'
-              }`}
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-[#D4FF00] border border-[#121212] text-[#121212] text-[10px] font-mono font-bold uppercase tracking-wider hover:bg-[#c5ed00] transition-colors cursor-pointer"
             >
-              {copied ? (
-                <>
-                  <Check size={12} />
-                  <span>COPIED</span>
-                </>
-              ) : (
-                <>
-                  <Copy size={12} />
-                  <span>COPY</span>
-                </>
-              )}
+              {copied ? <Check size={12} /> : <Copy size={12} />}
+              <span>{copied ? 'COPIED' : 'COPY ID'}</span>
             </button>
           </div>
         </div>
 
-        {/* Mobile Open App Action */}
-        <div className="space-y-3">
-          <a
-            href={upi.uri}
-            onClick={handleDeepLink}
-            className="flex items-center justify-center gap-2 w-full py-3.5 px-5 rounded-full bg-white hover:bg-neutral-200 text-black text-xs font-mono font-bold uppercase tracking-wider transition-colors shadow-lg cursor-pointer"
-          >
-            <Smartphone size={15} />
-            <span>Open in Phone UPI App</span>
-            <ExternalLink size={13} />
-          </a>
-
-          <p className="text-[10px] font-mono text-zinc-500 text-center leading-relaxed">
-            Beneficiary: {upi.name} · 100% direct developer funding
-          </p>
-        </div>
+        <a
+          href={upi.uri}
+          onClick={handleDeepLink}
+          className="flex items-center justify-center gap-2 w-full py-3.5 px-5 bg-[#121212] text-[#D4FF00] hover:bg-[#252525] text-xs font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer"
+        >
+          <Smartphone size={15} />
+          <span>OPEN IN UPI APP</span>
+          <ArrowUpRight size={14} />
+        </a>
       </div>
     </div>
   );

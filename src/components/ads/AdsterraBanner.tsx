@@ -1,4 +1,5 @@
 import { useId, useState, useEffect, useRef } from 'react';
+import { recordVerifiedAdClick, triggerAndVerifySponsorAd } from '../../lib/adClickVerification';
 
 export type AdsterraBannerType = 
   | '468x60' 
@@ -59,13 +60,13 @@ export function AdsterraBanner({ type, className = '', showBadge = true }: Adste
   const config = BANNER_CONFIGS[type];
   const uniqueId = useId();
   const [inView, setInView] = useState(false);
+  const isHoveredRef = useRef(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
 
-    // Lazy load iframes 250px before entering viewport
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -80,9 +81,18 @@ export function AdsterraBanner({ type, className = '', showBadge = true }: Adste
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const handleWindowBlur = () => {
+      if (isHoveredRef.current) {
+        recordVerifiedAdClick(`iframe_banner_${type}`);
+      }
+    };
+    window.addEventListener('blur', handleWindowBlur);
+    return () => window.removeEventListener('blur', handleWindowBlur);
+  }, [type]);
+
   if (!config) return null;
 
-  // Render isolated iframe document so Adsterra atOptions never collide in single page app
   const srcDoc = `
     <!DOCTYPE html>
     <html lang="en">
@@ -121,27 +131,29 @@ export function AdsterraBanner({ type, className = '', showBadge = true }: Adste
   return (
     <div 
       ref={containerRef}
-      className={`flex flex-col items-center justify-center my-3 ${className}`}
+      onMouseEnter={() => { isHoveredRef.current = true; }}
+      onMouseLeave={() => { isHoveredRef.current = false; }}
+      onTouchStart={() => { isHoveredRef.current = true; }}
+      className={`flex flex-col items-center justify-center my-1.5 ${className}`}
     >
       {showBadge && (
-        <div className="flex items-center justify-between w-full max-w-full px-1 mb-1 text-[10px] font-mono text-zinc-500 uppercase tracking-wider" style={{ maxWidth: `${config.width}px` }}>
-          <span className="flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-            Sponsored
-          </span>
-          <a 
-            href={ADSTERRA_SMARTLINK} 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="hover:text-cyan-400 transition-colors"
+        <div
+          className="flex items-center justify-between w-full max-w-full px-0.5 mb-1 text-[9px] font-mono uppercase tracking-wider text-[#5A5852]"
+          style={{ maxWidth: `${config.width}px` }}
+        >
+          <span>SPONSOR</span>
+          <button
+            type="button"
+            onClick={() => triggerAndVerifySponsorAd(`banner_header_${type}`)}
+            className="text-[#121212] font-bold hover:underline cursor-pointer"
           >
-            Adsterra Network
-          </a>
+            OPEN OFFER ↗
+          </button>
         </div>
       )}
 
       <div 
-        className="relative overflow-hidden rounded-md bg-black/40 border border-white/10 shadow-lg flex items-center justify-center"
+        className="relative overflow-hidden bg-[#EAE7DF] border border-[#121212] flex items-center justify-center"
         style={{
           width: `${config.width}px`,
           height: `${config.height}px`,
@@ -164,8 +176,8 @@ export function AdsterraBanner({ type, className = '', showBadge = true }: Adste
             scrolling="no"
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center text-[10px] font-mono text-zinc-600 uppercase">
-            Loading Sponsor...
+          <div className="w-full h-full flex items-center justify-center text-[10px] font-mono text-[#5A5852] uppercase">
+            ...
           </div>
         )}
       </div>

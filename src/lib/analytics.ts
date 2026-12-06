@@ -29,7 +29,8 @@ export type EventAction =
   | 'sticky_ad_smartlink_click'
   | 'sticky_ad_minimized'
   | 'adsterra_click_triggered'
-  | 'direct_smartlink_opened';
+  | 'direct_smartlink_opened'
+  | 'ad_click_verified';
 
 export interface EventParams {
   method?: string;

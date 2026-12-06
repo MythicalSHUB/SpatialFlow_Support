@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { ADSTERRA_SMARTLINK } from './AdsterraBanner';
+import { recordVerifiedAdClick, triggerAndVerifySponsorAd } from '../../lib/adClickVerification';
 
 interface AdsterraNativeProps {
   className?: string;
@@ -11,7 +11,6 @@ export function AdsterraNative({ className = '' }: AdsterraNativeProps) {
   useEffect(() => {
     if (!containerRef.current) return;
 
-    // Check if script already appended in container
     const existingScript = containerRef.current.querySelector('script[src*="19ca1d833804d3fe9b15468aa153248d"]');
     if (existingScript) return;
 
@@ -23,7 +22,6 @@ export function AdsterraNative({ className = '' }: AdsterraNativeProps) {
     containerRef.current.appendChild(script);
 
     return () => {
-      // Clean up script on unmount if needed
       try {
         if (script.parentNode) {
           script.parentNode.removeChild(script);
@@ -33,24 +31,26 @@ export function AdsterraNative({ className = '' }: AdsterraNativeProps) {
   }, []);
 
   return (
-    <div className={`w-full max-w-2xl mx-auto my-6 ${className}`} ref={containerRef}>
-      <div className="flex items-center justify-between px-2 mb-1.5 text-[10px] font-mono text-zinc-500 uppercase tracking-wider">
-        <span className="flex items-center gap-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-          Recommended For You
-        </span>
-        <a 
-          href={ADSTERRA_SMARTLINK} 
-          target="_blank" 
-          rel="noopener noreferrer" 
-          className="hover:text-cyan-400 transition-colors"
+    <div
+      ref={containerRef}
+      onClick={() => recordVerifiedAdClick('native_ad_container')}
+      className={`w-full max-w-3xl mx-auto my-3 ${className}`}
+    >
+      <div className="flex items-center justify-between px-0.5 mb-1 text-[9px] font-mono uppercase tracking-wider text-[#5A5852]">
+        <span>SPONSORED</span>
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            triggerAndVerifySponsorAd('native_header_cta');
+          }}
+          className="text-[#121212] font-bold hover:underline cursor-pointer"
         >
-          Sponsored
-        </a>
+          OPEN ↗
+        </button>
       </div>
 
-      <div className="min-h-[120px] w-full rounded-lg bg-black/40 backdrop-blur-md border border-white/10 p-2 flex items-center justify-center shadow-lg overflow-hidden">
-        {/* Adsterra Native Container */}
+      <div className="min-h-[100px] w-full bg-[#EAE7DF] border border-[#121212] p-2.5 flex items-center justify-center overflow-hidden">
         <div id="container-19ca1d833804d3fe9b15468aa153248d" className="w-full flex justify-center items-center" />
       </div>
     </div>
